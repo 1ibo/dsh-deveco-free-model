@@ -1,0 +1,19 @@
+# dsh-deveco-free-model bundle patch.
+#
+# The Host half registers the `deveco-free-model` LLM provider, and can also
+# publish a loopback OpenAI/Anthropic-compatible gateway so other local agents
+# reuse the same DevEco Code sign-in.
+#
+# The gateway is a network-facing door even though it binds 127.0.0.1 only, so
+# every request must present the bearer key from
+# %DSH_HOME%\deveco-free-model\gateway-key (published, with the base URLs, in
+# the sibling gateway.json). Set `gateway.enabled: false` to keep the model
+# picker working and stop the listener.
+- insert:
+    - id: deveco-free-model
+      name: 'dsh-deveco-free-model'
+      config:
+        gateway:
+          enabled: true
+          host: 127.0.0.1
+          port: 18901

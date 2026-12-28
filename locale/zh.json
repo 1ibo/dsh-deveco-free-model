@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DevEco Free Model",
+    "description": "在 DeepSeek Harness 模型选择器的 DevEco Code 分组中调用免费模型，复用本机 DevEco Code CLI 的登录。模型推理在华为云端完成：系统提示、对话和工具定义会发送到 cn.devecostudio.huawei.com；只有登录发生在本机，插件会在需要续期时把刷新后的令牌写回 DevEco 自带的加密凭据文件。支持流式回答、思考内容和原生工具调用，仅支持文本输入；模型可用性、账号地区和额度由 DevEco/Huawei 决定。非华为官方插件。使用前请在终端运行 deveco auth login；登录变化后请重新加载 DSH 窗口或重开应用。\n\n可选本地接口：开启后在 http://127.0.0.1:18901 同时提供 OpenAI Chat Completions 与 Anthropic Messages 兼容接口，让本机其他 agent 复用同一份登录。每个请求都要带 DSH_HOME/deveco-free-model/gateway.json 里的 Bearer 密钥，/health 除外；把 gateway.enabled 设为 false 只关闭监听，模型选择器照常可用。"
+  }
+}

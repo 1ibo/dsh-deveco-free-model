@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DevEco Free Model",
+    "description": "Use the free model exposed by your signed-in local DevEco Code CLI from the DevEco Code group in DeepSeek Harness's model picker. Inference runs in Huawei's cloud: system prompts, conversation, and tool schemas are sent to cn.devecostudio.huawei.com. Only sign-in is local; when renewal is needed the plugin writes the refreshed credential back to DevEco's existing encrypted credential store. Supports streaming replies, reasoning content, and native tool calls; text input only. Model availability, account region, and quota are determined by DevEco/Huawei. Unofficial plugin. Run deveco auth login first; after signing in again, reload the DSH window or reopen the app.\n\nOptional local gateway: while enabled, the plugin also serves a loopback-only OpenAI Chat Completions and Anthropic Messages API at http://127.0.0.1:18901 so other local agents can use the same sign-in. Every request needs the bearer key published in DSH_HOME/deveco-free-model/gateway.json; /health needs none. Set gateway.enabled to false to stop the listener while keeping the model picker."
+  }
+}

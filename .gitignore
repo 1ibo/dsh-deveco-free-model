@@ -1,0 +1,13 @@
+# Local network publish artifacts — never commit gateway keys or addresses.
+.artideck/
+.dsh/
+deveco-free-model/
+gateway.json
+gateway-key
+
+# Dependencies and package/runtime output.
+node_modules/
+*.tgz
+npm-debug.log*
+.DS_Store
+Thumbs.db

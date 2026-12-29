@@ -10,7 +10,7 @@
 
 A **Host-only DeepSeek Harness plugin** that lets DSH's model picker use the free model exposed by the locally signed-in DevEco Code CLI. It is not a model service and is not affiliated with Huawei. **Inference runs in Huawei's cloud:** DSH sends the system prompt, conversation, and tool schemas to `cn.devecostudio.huawei.com`. Only the sign-in is local. When the access token nears expiry, the plugin refreshes it through DevEco's auth endpoint and writes the refreshed credential back to DevEco's existing encrypted store; it creates no separate plaintext token store. Streaming responses, reasoning content, and native DSH tool calls are supported for text input.
 
-Requirements: DSH 0.3.0-rc.5+, Node 22+, and an installed, signed-in DevEco Code CLI (`deveco auth login`; verify with `deveco models`). After installation, open the composer's model picker, choose **DevEco Code → DeepSeek-V4.1-Flash-1017**, optionally select Low/High/Max reasoning effort, and chat. If the catalog is empty or a request reports an auth error, run `deveco auth login` in a terminal, then reload the DSH window (F5 in the Web GUI) or reopen the DSH app. The picker has no separate refresh-list button.
+Requirements: DSH `^0.3.0-rc.5` or `^0.4.0-rc.1` (`0.4.0-rc.1` verified), Node 22+, and an installed, signed-in DevEco Code CLI (`deveco auth login`; verify with `deveco models`). After installation, open the composer's model picker, choose **DevEco Code → DeepSeek-V4.1-Flash-1017**, optionally select Low/High/Max reasoning effort, and chat. If the catalog is empty or a request reports an auth error, run `deveco auth login` in a terminal, then reload the DSH window (F5 in the Web GUI) or reopen the DSH app. The picker has no separate refresh-list button.
 
 Limits: text input only; model availability, quota, concurrency, and account/region eligibility are controlled by DevEco/Huawei. This is an unofficial integration and may need updates after DevEco changes. See the Chinese sections below for architecture, configuration, privacy destinations, and test coverage.
 
@@ -27,7 +27,7 @@ Limits: text input only; model availability, quota, concurrency, and account/reg
 
 > 完整的分步教程（装 DevEco → 配插件 → 发布本地接口 → 接入其他 agent → 排障）见 [docs/INSTALL-AND-PUBLISH.md](docs/INSTALL-AND-PUBLISH.md)。
 
-- DSH `0.3.0-rc.5`（`engines.dsh: ^0.3.0-rc.5`），Node.js 22+。
+- DSH `^0.3.0-rc.5` 或 `^0.4.0-rc.1`（`engines.dsh: ^0.3.0-rc.5 || ^0.4.0-rc.1`；`0.4.0-rc.1` 已验证），Node.js 22+。
 - 本机已安装 `@deveco/deveco-code`（`deveco` 命令可用），并已用自己的华为账号完成登录：
 
   ```powershell
@@ -63,7 +63,7 @@ DSH Agent
 - **登录来源**：`~/.config/deveco`（`token.dek`、`keys/kek-*.bin`、`token.enc`）与 `~/.local/share/deveco/auth.json`，目录也遵循 `XDG_CONFIG_HOME` / `XDG_DATA_HOME`。登录 envelope 与 DevEco CLI 使用同一套本机 AES-256-GCM 封装；插件只在内存中解密，不把明文令牌写入插件数据、日志或会话。
 - **刷新**：access token 距到期不足 60 秒时，用本机 JWT 请求 DevEco 的 `authrouter/auth/api/jwToken/check`（`refresh: true`），成功后原子写回 `auth.json`。写回前会检查是否已有别的 DevEco 进程先刷新，避免覆盖更新的令牌。刷新失败会提示重新 `deveco auth login`。
 - **网络目的地**：只有 `cn.devecostudio.huawei.com`（模型目录、登录刷新与推理网关）。对话正文、系统提示和工具定义会发送给该服务，这与使用 DevEco Code 官方客户端的模型请求等价；插件不向其它服务器回传内容或凭据。
-- **请求身份**：与 DevEco Code 自己的请求相同，附带 `Chat-Id`、`Session-Id`、`x-deveco-session`、`x-deveco-task`、`x-deveco-client` 等请求头；`User-Agent` 使用 DSH 的 attribution 标识（模块解析不到时退回 DSH 0.3.0-rc.5 的标识）。
+- **请求身份**：与 DevEco Code 自己的请求相同，附带 `Chat-Id`、`Session-Id`、`x-deveco-session`、`x-deveco-task`、`x-deveco-client` 等请求头；`User-Agent` 使用 DSH 的 attribution 标识（模块解析不到时退回 DSH 0.4.0-rc.1 的标识）。
 
 ## 配置
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-deveco-free-model",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "DevEco Free Model — 在 DeepSeek Harness 的模型选择器中调用本机已登录 DevEco Code CLI 的免费模型（推理经华为云端服务） / Use the free model of a locally signed-in DevEco Code CLI from DSH's model picker (inference runs in Huawei's cloud).",
   "repository": {
@@ -34,7 +34,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

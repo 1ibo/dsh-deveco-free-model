@@ -10,7 +10,7 @@
 
 A **Host-only DeepSeek Harness plugin** that lets DSH's model picker use the free model exposed by the locally signed-in DevEco Code CLI. It is not a model service and is not affiliated with Huawei. **Inference runs in Huawei's cloud:** DSH sends the system prompt, conversation, and tool schemas to `cn.devecostudio.huawei.com`. Only the sign-in is local. When the access token nears expiry, the plugin refreshes it through DevEco's auth endpoint and writes the refreshed credential back to DevEco's existing encrypted store; it creates no separate plaintext token store. Streaming responses, reasoning content, and native DSH tool calls are supported for text input.
 
-Requirements: DSH `^0.3.0-rc.5` or `^0.4.0-rc.1` (`0.4.0-rc.1` verified), Node 22+, and an installed, signed-in DevEco Code CLI (`deveco auth login`; verify with `deveco models`). After installation, open the composer's model picker, choose **DevEco Code → DeepSeek-V4.1-Flash-1017**, optionally select Low/High/Max reasoning effort, and chat. If the catalog is empty or a request reports an auth error, run `deveco auth login` in a terminal, then reload the DSH window (F5 in the Web GUI) or reopen the DSH app. The picker has no separate refresh-list button.
+Requirements: DSH `^0.3.0-rc.5` or `^0.4.0-rc.1` (`0.4.0-rc.1` verified), Node 22+, and an installed, signed-in DevEco Code CLI (`deveco auth login`; verify with `deveco models`). Install from GitHub with `dsh plugin --profile desktop add github:1ibo/dsh-deveco-free-model` (change `desktop` to your profile name). After installation, open the composer's model picker, choose **DevEco Code → DeepSeek-V4.1-Flash-1017**, optionally select Low/High/Max reasoning effort, and chat. If the catalog is empty or a request reports an auth error, run `deveco auth login` in a terminal, then reload the DSH window (F5 in the Web GUI) or reopen the DSH app. The picker has no separate refresh-list button.
 
 Limits: text input only; model availability, quota, concurrency, and account/region eligibility are controlled by DevEco/Huawei. This is an unofficial integration and may need updates after DevEco changes. See the Chinese sections below for architecture, configuration, privacy destinations, and test coverage.
 
@@ -25,7 +25,7 @@ Limits: text input only; model availability, quota, concurrency, and account/reg
 
 ## 环境要求
 
-> 完整的分步教程（装 DevEco → 配插件 → 发布本地接口 → 接入其他 agent → 排障）见 [docs/INSTALL-AND-PUBLISH.md](docs/INSTALL-AND-PUBLISH.md)。
+> 完整安装步骤（装 DevEco Code → 安装插件 → 选模型 → 使用本地接口）见 [docs/INSTALL-AND-PUBLISH.md](docs/INSTALL-AND-PUBLISH.md)。
 
 - DSH `^0.3.0-rc.5` 或 `^0.4.0-rc.1`（`engines.dsh: ^0.3.0-rc.5 || ^0.4.0-rc.1`；`0.4.0-rc.1` 已验证），Node.js 22+。
 - 本机已安装 `@deveco/deveco-code`（`deveco` 命令可用），并已用自己的华为账号完成登录：
@@ -39,7 +39,7 @@ Limits: text input only; model availability, quota, concurrency, and account/reg
 
 ## 使用
 
-1. 安装本目录为 DSH 插件 bundle（设置 → 插件 → 添加本地插件目录，或 `dsh plugin --profile <profile> add <本目录绝对路径>`）。
+1. 从线上安装插件：`dsh plugin --profile desktop add github:1ibo/dsh-deveco-free-model`（`desktop` 换成你实际使用的 profile；也可以写完整仓库地址 `https://github.com/1ibo/dsh-deveco-free-model`，或在 DSH 插件市场搜索 `dsh-deveco-free-model` 安装）。
 2. 启用插件并刷新/新开 DSH 页面。模型选择器会出现 **DevEco Code** 分组。
    **本地接口默认随插件激活自动发布**：插件行处于 active 时，同一进程即监听 `127.0.0.1:18901`（OpenAI 兼容 `/v1`、Anthropic 兼容 `/v1/messages`），并写出 `gateway.json` / `gateway-key`，无需手动「发布」步骤；把 `gateway.enabled` 设为 `false` 可关掉监听而保留模型选择器。
 3. 选择 `DeepSeek-V4.1-Flash-1017`，需要思考强度时在模型选项里选 `Low` / `High` / `Max`。
